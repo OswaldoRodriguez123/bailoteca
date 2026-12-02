@@ -56,13 +56,19 @@ jobs:
       - name: Start fixture API
         run: |
           node scripts/fixture-api.mjs &
+          ready=0
           for i in $(seq 1 30); do
             if curl -fsS http://localhost:4010/styles > /dev/null; then
               echo "fixture API ready"
+              ready=1
               break
             fi
             sleep 0.5
           done
+          if [ "$ready" -ne 1 ]; then
+            echo "fixture API did not become ready" >&2
+            exit 1
+          fi
       - name: Lint (prettier)
         run: npx prettier --check .
       - name: Type check
