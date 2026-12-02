@@ -22,7 +22,7 @@ export const REGION_OPTIONS: { slug: string; name: string }[] = [
   { slug: 'all', name: 'Todas las regiones' },
 ];
 
-export const REGION_SLUGS: string[] = REGION_OPTIONS.map(option => option.slug);
+export const REGION_SLUGS: string[] = REGION_OPTIONS.map((option) => option.slug);
 
 export const DEFAULT_REGION = 'metropolitana';
 
@@ -33,11 +33,11 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'nuevas', label: 'Nuevas' },
   { value: 'nombre', label: 'A-Z' },
 ];
-export const SORT_KEYS: string[] = SORT_OPTIONS.map(option => option.value);
+export const SORT_KEYS: string[] = SORT_OPTIONS.map((option) => option.value);
 export const DEFAULT_SORT: SortKey = 'destacadas';
 
 export function regionName(slug: string): string {
-  return REGION_OPTIONS.find(option => option.slug === slug)?.name ?? slug;
+  return REGION_OPTIONS.find((option) => option.slug === slug)?.name ?? slug;
 }
 
 export interface ListQuery {

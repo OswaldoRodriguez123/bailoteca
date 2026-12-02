@@ -90,17 +90,14 @@ def _own_domains(own_urls: list[str]) -> list[str]:
     return domains
 
 
-def classify(evidence_url: str | None, evidence_text: str | None, own_urls: list[str]) -> bool:
+def classify(evidence_url: str | None, evidence_text: str | None, own_urls: list[str]) -> bool:  # noqa: ARG001
     """True si la evidencia pertenece al dominio propio de la academia."""
     if not evidence_url:
         return False
     host = _host(evidence_url)
     if not host:
         return False
-    for domain in _own_domains(own_urls):
-        if host == domain or host.endswith("." + domain):
-            return True
-    return False
+    return any(host == domain or host.endswith("." + domain) for domain in _own_domains(own_urls))
 
 
 def _strip_html(raw: str) -> str:
@@ -125,7 +122,7 @@ def _brave_results(client, api_key: str | None, name: str, comuna: str | None) -
         data = resp.json()
         results = (data or {}).get("web") or {}
         results = results.get("results") if isinstance(results, dict) else None
-        return [item for item in results] if isinstance(results, list) else []
+        return list(results) if isinstance(results, list) else []
     except Exception:
         return []
 
@@ -159,7 +156,7 @@ def plan(conn) -> list[dict]:
         if isinstance(row, dict):
             out.append(dict(row))
         else:
-            out.append(dict(zip(_LOCATIONS_KEYS, row)))
+            out.append(dict(zip(_LOCATIONS_KEYS, row, strict=False)))
     return out
 
 
@@ -206,11 +203,9 @@ def run(
 ) -> list[DiscoverProposal]:
     """Propone direcciones; con ``apply`` escribe sólo las de dominio propio."""
     proposals: list[DiscoverProposal] = []
-    requests = 0
-    for row in plan(conn):
-        if requests:
+    for i, row in enumerate(plan(conn)):
+        if i:
             sleep(delay)
-        requests += 1
         proposals.append(_propose(row, client, brave_api_key))
 
     if apply:

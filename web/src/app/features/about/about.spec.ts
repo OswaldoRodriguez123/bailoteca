@@ -23,7 +23,7 @@ describe('AboutPage', () => {
   it('presenta al responsable y sus canales de contacto', async () => {
     const harness = await open();
     const element = harness.routeNativeElement as HTMLElement;
-    const hrefs = Array.from(element.querySelectorAll('a')).map(link =>
+    const hrefs = Array.from(element.querySelectorAll('a')).map((link) =>
       link.getAttribute('href'),
     );
 
@@ -48,7 +48,7 @@ describe('AboutPage', () => {
       document.querySelector('script[type="application/ld+json"]')!.textContent!,
     ) as Array<Record<string, unknown>>;
 
-    expect(jsonLd.map(item => item['@type'])).toEqual(['AboutPage', 'Person']);
+    expect(jsonLd.map((item) => item['@type'])).toEqual(['AboutPage', 'Person']);
 
     const person = jsonLd[1];
     expect(person['name']).toBe('Oswaldo Rodríguez');

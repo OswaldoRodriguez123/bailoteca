@@ -55,7 +55,10 @@ describe('AcademyCard', () => {
   it('muestra la portada cuando la academia tiene cover_url', async () => {
     fixture.componentRef.setInput(
       'academy',
-      makeAcademy({ cover_url: 'https://proj.supabase.co/storage/v1/object/public/academy-covers/danson-academy.jpg' }),
+      makeAcademy({
+        cover_url:
+          'https://proj.supabase.co/storage/v1/object/public/academy-covers/danson-academy.jpg',
+      }),
     );
     await fixture.whenStable();
 

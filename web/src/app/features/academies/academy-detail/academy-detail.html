@@ -38,7 +38,9 @@
                 Ficha revisada el {{ item.verified_at | date: 'mediumDate' }}
               </p>
             } @else {
-              <span class="shrink-0 border border-dashed border-muted px-2 py-0.5 text-xs font-medium text-muted">
+              <span
+                class="shrink-0 border border-dashed border-muted px-2 py-0.5 text-xs font-medium text-muted"
+              >
                 Aún sin revisar
               </span>
             }
@@ -88,7 +90,11 @@
 
                     @if (location.address || location.comuna) {
                       <p class="mt-1 text-sm text-ink-soft">
-                        {{ location.address ?? '' }}@if (location.address && location.comuna) {<span>, </span>}{{ location.comuna ?? '' }}
+                        {{ location.address ?? '' }}
+                        @if (location.address && location.comuna) {
+                          <span>, </span>
+                        }
+                        {{ location.comuna ?? '' }}
                       </p>
                     }
 
@@ -110,7 +116,10 @@
 
           @if (otherLinks().length) {
             <section aria-labelledby="enlaces-title" class="border-t border-line pt-6">
-              <h2 id="enlaces-title" class="font-display text-2xl font-bold tracking-tight text-ink">
+              <h2
+                id="enlaces-title"
+                class="font-display text-2xl font-bold tracking-tight text-ink"
+              >
                 Enlaces
               </h2>
 
@@ -198,7 +207,10 @@
 
           @if (item.google?.phone || item.google?.website || contactLinks().length) {
             <section aria-labelledby="contacto-title" class="border-t border-line pt-6">
-              <h2 id="contacto-title" class="font-display text-2xl font-bold tracking-tight text-ink">
+              <h2
+                id="contacto-title"
+                class="font-display text-2xl font-bold tracking-tight text-ink"
+              >
                 Contacto
               </h2>
 

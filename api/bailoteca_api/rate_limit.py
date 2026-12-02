@@ -41,7 +41,7 @@ def build_limiter(limit: str) -> Limiter:
 
 
 def rate_limit_handler(
-    request: Request, exc: RateLimitExceeded
+    request: Request, exc: RateLimitExceeded  # noqa: ARG001
 ) -> JSONResponse:
     response = JSONResponse(
         {"detail": "Demasiadas solicitudes. Intenta de nuevo más tarde."},

@@ -9,10 +9,7 @@ import { lastPage } from '../../academy-query';
   selector: 'app-pagination',
   template: `
     @if (total() > 0) {
-      <nav
-        class="flex items-center justify-between gap-4"
-        aria-label="Paginación"
-      >
+      <nav class="flex items-center justify-between gap-4" aria-label="Paginación">
         @if (page() > 1) {
           <a
             [routerLink]="['/']"

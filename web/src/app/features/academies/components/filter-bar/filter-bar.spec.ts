@@ -74,8 +74,11 @@ describe('FilterBar', () => {
     const element = fixture.nativeElement as HTMLElement;
     const select = element.querySelector('#filter-orden') as HTMLSelectElement;
     expect(element.textContent).toContain('Ordenar por');
-    expect(Array.from(select.options).map(o => o.textContent?.trim())).toEqual([
-      'Destacadas', 'Cercanas', 'Nuevas', 'A-Z',
+    expect(Array.from(select.options).map((o) => o.textContent?.trim())).toEqual([
+      'Destacadas',
+      'Cercanas',
+      'Nuevas',
+      'A-Z',
     ]);
     const changes = vi.fn();
     fixture.componentInstance.sortChange.subscribe(changes);
@@ -117,7 +120,7 @@ describe('FilterBar', () => {
     fixture.componentInstance.clearFilters.subscribe(clear);
     const button = Array.from(
       fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
-    ).find(candidate => candidate.textContent?.includes('Limpiar filtros')) as HTMLButtonElement;
+    ).find((candidate) => candidate.textContent?.includes('Limpiar filtros')) as HTMLButtonElement;
 
     button.click();
 
@@ -133,6 +136,6 @@ describe('FilterBar', () => {
     >;
 
     expect(controls.length).toBeGreaterThan(0);
-    controls.forEach(control => expect(control.disabled).toBe(true));
+    controls.forEach((control) => expect(control.disabled).toBe(true));
   });
 });

@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import re
 import time
-
 from html import unescape
 from typing import Protocol
 from urllib.parse import urlsplit

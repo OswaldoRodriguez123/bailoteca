@@ -47,7 +47,7 @@ describe('AcademyDetailPage', () => {
   function linkTo(harness: RouterTestingHarness, text: string): HTMLAnchorElement {
     const link = Array.from(
       element(harness).querySelectorAll('a') as NodeListOf<HTMLAnchorElement>,
-    ).find(candidate => candidate.textContent?.includes(text));
+    ).find((candidate) => candidate.textContent?.includes(text));
     expect(link, `enlace "${text}"`).toBeDefined();
     return link as HTMLAnchorElement;
   }
@@ -147,7 +147,7 @@ describe('AcademyDetailPage', () => {
     const harness = await open('/academias/danson-academy');
     const hrefs = Array.from(
       element(harness).querySelectorAll('a') as NodeListOf<HTMLAnchorElement>,
-    ).map(link => link.getAttribute('href'));
+    ).map((link) => link.getAttribute('href'));
 
     expect(hrefs).toContain('tel:+56912345678');
     expect(hrefs).toContain('mailto:hola@danson.cl');
@@ -168,7 +168,7 @@ describe('AcademyDetailPage', () => {
     const harness = await open('/academias/danson-academy');
     const mapLinks = Array.from(
       element(harness).querySelectorAll('a') as NodeListOf<HTMLAnchorElement>,
-    ).filter(link => link.textContent?.includes('Cómo llegar'));
+    ).filter((link) => link.textContent?.includes('Cómo llegar'));
 
     expect(mapLinks).toHaveLength(1);
     expect(mapLinks[0].getAttribute('target')).toBe('_blank');
@@ -259,7 +259,7 @@ describe('AcademyDetailPage', () => {
     getAcademy.mockReturnValue(of(makeAcademy()));
     const retry = Array.from(
       element(harness).querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
-    ).find(button => button.textContent?.includes('Reintentar')) as HTMLButtonElement;
+    ).find((button) => button.textContent?.includes('Reintentar')) as HTMLButtonElement;
     retry.click();
     await harness.fixture.whenStable();
 
@@ -346,7 +346,7 @@ describe('AcademyDetailPage', () => {
     ) as Record<string, unknown>[];
     const nodes = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 
-    expect(nodes.map(node => node['@type'])).toEqual(['DanceSchool', 'BreadcrumbList']);
+    expect(nodes.map((node) => node['@type'])).toEqual(['DanceSchool', 'BreadcrumbList']);
     for (const node of nodes) {
       expect(node['@context']).toBe('https://schema.org');
     }
@@ -430,7 +430,7 @@ describe('AcademyDetailPage', () => {
     );
 
     const harness = await open('/academias/danson-academy');
-    const hrefs = Array.from(element(harness).querySelectorAll('a')).map(link =>
+    const hrefs = Array.from(element(harness).querySelectorAll('a')).map((link) =>
       link.getAttribute('href'),
     );
 
@@ -449,7 +449,7 @@ describe('AcademyDetailPage', () => {
         }),
       ),
     );
-    listAcademies.mockImplementation(query =>
+    listAcademies.mockImplementation((query) =>
       of(
         makePage(
           query.comuna
@@ -460,7 +460,7 @@ describe('AcademyDetailPage', () => {
     );
 
     const harness = await open('/academias/danson-academy');
-    const hrefs = Array.from(element(harness).querySelectorAll('a')).map(link =>
+    const hrefs = Array.from(element(harness).querySelectorAll('a')).map((link) =>
       link.getAttribute('href'),
     );
 
@@ -493,7 +493,7 @@ describe('AcademyDetailPage', () => {
     second.next(makePage([makeAcademy({ slug: 'nueva', name: 'Nueva' })]));
     await harness.fixture.whenStable();
 
-    const hrefs = Array.from(element(harness).querySelectorAll('a')).map(link =>
+    const hrefs = Array.from(element(harness).querySelectorAll('a')).map((link) =>
       link.getAttribute('href'),
     );
     expect(hrefs).toContain('/academias/nueva');

@@ -82,7 +82,7 @@ def plan(conn) -> list[dict]:
         if isinstance(row, dict):
             rows.append(dict(row))
         else:
-            rows.append(dict(zip(_LOCATIONS_KEYS, row)))
+            rows.append(dict(zip(_LOCATIONS_KEYS, row, strict=False)))
     return rows
 
 

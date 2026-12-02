@@ -96,13 +96,13 @@ export class AcademyListPage {
         }),
         takeUntilDestroyed(),
       )
-      .subscribe(styles => this.styles.set(styles));
+      .subscribe((styles) => this.styles.set(styles));
 
     toObservable(this.query)
       .pipe(
-        map(query => query.region),
+        map((query) => query.region),
         distinctUntilChanged(),
-        switchMap(region =>
+        switchMap((region) =>
           this.api.listComunas(region).pipe(
             catchError(() => {
               this.filtersError.set(true);
@@ -112,7 +112,7 @@ export class AcademyListPage {
         ),
         takeUntilDestroyed(),
       )
-      .subscribe(comunas => {
+      .subscribe((comunas) => {
         this.comunas.set(comunas);
 
         const query = this.query();
@@ -122,9 +122,9 @@ export class AcademyListPage {
       });
 
     const query$ = this.route.queryParamMap.pipe(
-      map(params => normalizeQuery(params)),
+      map((params) => normalizeQuery(params)),
       distinctUntilChanged(sameQuery),
-      tap(query => {
+      tap((query) => {
         this.query.set(query);
         this.seo.set({
           title: 'Academias de baile en Chile',
@@ -187,7 +187,7 @@ export class AcademyListPage {
 
     merge(query$, this.reload$.pipe(map(() => this.query())))
       .pipe(
-        switchMap(query => {
+        switchMap((query) => {
           this.loading.set(true);
           this.error.set(null);
 
@@ -204,8 +204,8 @@ export class AcademyListPage {
               pageSize: PAGE_SIZE,
             })
             .pipe(
-              map(page => ({ page, query })),
-              catchError(error => {
+              map((page) => ({ page, query })),
+              catchError((error) => {
                 this.error.set(errorMessage(error));
                 this.loading.set(false);
                 return EMPTY;
@@ -234,10 +234,10 @@ export class AcademyListPage {
       .pipe(
         debounceTime(300),
         distinctUntilChanged(),
-        map(value => value.trim()),
+        map((value) => value.trim()),
         takeUntilDestroyed(),
       )
-      .subscribe(value => {
+      .subscribe((value) => {
         if (value.length === 1) {
           return;
         }
@@ -274,10 +274,14 @@ export class AcademyListPage {
     const geo = typeof navigator !== 'undefined' ? navigator.geolocation : undefined;
     if (!geo) return this.geoDenied();
     geo.getCurrentPosition(
-      position => {
+      (position) => {
         this.geoError.set(false);
-        this.navigate({ sort: 'cercanas', lat: position.coords.latitude,
-                        lng: position.coords.longitude, page: 1 });
+        this.navigate({
+          sort: 'cercanas',
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+          page: 1,
+        });
       },
       () => this.geoDenied(),
       { maximumAge: 600_000, timeout: 10_000 },

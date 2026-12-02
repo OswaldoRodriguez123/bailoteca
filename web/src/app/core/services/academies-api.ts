@@ -61,7 +61,7 @@ export class AcademiesApiService {
   listStyles(): Observable<StyleOption[]> {
     return this.http
       .get<StyleListResponse>(`${this.baseUrl}/styles`)
-      .pipe(map(response => response.items));
+      .pipe(map((response) => response.items));
   }
 
   listComunas(region: string = 'metropolitana'): Observable<string[]> {
@@ -69,6 +69,6 @@ export class AcademiesApiService {
 
     return this.http
       .get<ComunaListResponse>(`${this.baseUrl}/comunas`, { params })
-      .pipe(map(response => response.items));
+      .pipe(map((response) => response.items));
   }
 }

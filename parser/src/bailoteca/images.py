@@ -8,10 +8,10 @@ portada reciente (< 180 días) o vinculadas a Google Maps no se tocan.
 from __future__ import annotations
 
 import re
-
-from datetime import datetime, timedelta, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime, timedelta
 from html import unescape
-from typing import Protocol, Iterable
+from typing import Protocol
 from urllib.parse import urlparse
 
 from bailoteca.covers import (
@@ -87,7 +87,7 @@ def _parse_fetched_at(value) -> datetime | None:
     else:
         return None
     if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=timezone.utc)
+        parsed = parsed.replace(tzinfo=UTC)
     return parsed
 
 
@@ -95,7 +95,7 @@ def _is_fresh(academy: dict, *, now: datetime | None = None) -> bool:
     fetched_at = _parse_fetched_at(academy.get("cover_fetched_at"))
     if fetched_at is None:
         return False
-    reference = now or datetime.now(timezone.utc)
+    reference = now or datetime.now(UTC)
     return reference - fetched_at < timedelta(days=IMAGES_MAX_AGE_DAYS)
 
 

@@ -17,7 +17,7 @@ if (process.env.VERCEL_ENV !== 'production' && process.env.INDEXNOW_FORCE !== '1
 try {
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
-    .map(match => match[1].trim())
+    .map((match) => match[1].trim())
     .slice(0, 10_000);
 
   if (urlList.length === 0) {
@@ -36,9 +36,7 @@ try {
     }),
   });
 
-  console.log(
-    `indexnow: ${response.status} ${response.statusText} (${urlList.length} URLs)`,
-  );
+  console.log(`indexnow: ${response.status} ${response.statusText} (${urlList.length} URLs)`);
 } catch (error) {
   // Un fallo de IndexNow nunca debe tumbar el despliegue.
   console.warn(`indexnow: no se pudo notificar (${error.message})`);

@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from pydantic import BaseModel
-
 from bailoteca_shared.schema import Academy
+from pydantic import BaseModel
 
 
 class AcademyPage(BaseModel):

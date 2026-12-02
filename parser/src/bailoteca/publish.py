@@ -100,7 +100,7 @@ def _location_pairs(payload: dict) -> list[tuple[str | None, str | None]]:
     return pairs
 
 
-def _link_counter(payload: dict) -> "Counter[tuple[str, str]]":
+def _link_counter(payload: dict) -> Counter[tuple[str, str]]:
     counter: Counter[tuple[str, str]] = Counter()
     links = payload.get("links")
     if links:
@@ -364,20 +364,3 @@ def unpublish(conn: psycopg.Connection, slug: str) -> dict:
         "proposals_rejected": len(proposals),
         "candidates_rejected": len(candidate_ids),
     }
-    # Get candidate_id first to mark it rejected too
-    row = conn.execute(
-        "select candidate_id from proposals where id = %s",
-        (proposal_id,),
-    ).fetchone()
-    if row and row["candidate_id"]:
-        conn.execute(
-            "update candidates set status = 'rejected' where id = %s",
-            (row["candidate_id"],),
-        )
-    conn.execute(
-        """
-        update proposals set status = 'rejected', reviewed_at = now()
-        where id = %s
-        """,
-        (proposal_id,),
-    )

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import time
-
 from typing import Protocol
 from urllib.parse import parse_qs, urlsplit
 

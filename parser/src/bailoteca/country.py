@@ -4,15 +4,16 @@ OSM/Overpass, siempre consultivo. Nunca bloquea publicación ni escribe en la ba
 
 from __future__ import annotations
 
+import contextlib
 import re
 import time
 from dataclasses import dataclass
 from typing import Any
 
 import httpx
+from bailoteca_shared.regions import region_slug_for_comuna
 
 from bailoteca.places import CHILE_BBOX, FOREIGN_COUNTRIES
-from bailoteca_shared.regions import region_slug_for_comuna
 
 OVERPASS_ENDPOINTS = (
     "https://overpass-api.de/api/interpreter",
@@ -166,10 +167,8 @@ def fetch_overpass(
         return None
     finally:
         if owns_client:
-            try:
+            with contextlib.suppress(Exception):
                 http.close()
-            except Exception:
-                pass
 
 
 def classify_overpass_hits(hits: list[dict]) -> tuple[int, int]:

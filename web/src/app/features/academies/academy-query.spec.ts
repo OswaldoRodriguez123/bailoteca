@@ -129,11 +129,20 @@ describe('academy query helpers', () => {
       convertToParamMap({ sort: 'cercanas', lat: '-33.4501234', lng: '-70.6609876' }),
     );
     expect(query).toEqual({
-      region: 'metropolitana', comuna: null, style: null, q: null,
-      sort: 'cercanas', lat: -33.4501234, lng: -70.6609876, page: 1,
+      region: 'metropolitana',
+      comuna: null,
+      style: null,
+      q: null,
+      sort: 'cercanas',
+      lat: -33.4501234,
+      lng: -70.6609876,
+      page: 1,
     });
     expect(queryToParams(query)).toEqual({
-      sort: 'cercanas', lat: '-33.450123', lng: '-70.660988', page: 1,
+      sort: 'cercanas',
+      lat: '-33.450123',
+      lng: '-70.660988',
+      page: 1,
     });
   });
 

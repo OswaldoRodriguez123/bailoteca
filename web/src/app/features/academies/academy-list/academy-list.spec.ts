@@ -243,7 +243,7 @@ describe('AcademyListPage', () => {
     expect(element().textContent).toContain('no está disponible');
     const retry = Array.from(
       element().querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
-    ).find(button => button.textContent?.includes('Reintentar')) as HTMLButtonElement;
+    ).find((button) => button.textContent?.includes('Reintentar')) as HTMLButtonElement;
 
     retry.click();
     await harness.fixture.whenStable();
@@ -261,7 +261,7 @@ describe('AcademyListPage', () => {
     const navigate = vi.spyOn(router, 'navigate');
     const clear = Array.from(
       element().querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
-    ).find(button => button.textContent?.includes('Limpiar filtros')) as HTMLButtonElement;
+    ).find((button) => button.textContent?.includes('Limpiar filtros')) as HTMLButtonElement;
 
     clear.click();
 
@@ -315,15 +315,18 @@ describe('AcademyListPage', () => {
     select.dispatchEvent(new Event('change'));
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toContain('sort=nuevas');
-    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content'))
-      .toBe('noindex, follow');
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
+      'noindex, follow',
+    );
   });
 
   it('pide geolocalización para cercanas', async () => {
     Object.defineProperty(navigator, 'geolocation', {
       configurable: true,
-      value: { getCurrentPosition: (ok: PositionCallback) =>
-        ok({ coords: { latitude: -33.45, longitude: -70.66 } } as unknown as GeolocationPosition) },
+      value: {
+        getCurrentPosition: (ok: PositionCallback) =>
+          ok({ coords: { latitude: -33.45, longitude: -70.66 } } as unknown as GeolocationPosition),
+      },
     });
     await open('/');
     const select = element().querySelector('#filter-orden') as HTMLSelectElement;
@@ -339,8 +342,10 @@ describe('AcademyListPage', () => {
   it('vuelve a destacadas y avisa si se deniega la ubicación', async () => {
     Object.defineProperty(navigator, 'geolocation', {
       configurable: true,
-      value: { getCurrentPosition: (_ok: PositionCallback, fail?: PositionErrorCallback) =>
-        fail?.({ code: 1, message: 'denied' } as unknown as GeolocationPositionError) },
+      value: {
+        getCurrentPosition: (_ok: PositionCallback, fail?: PositionErrorCallback) =>
+          fail?.({ code: 1, message: 'denied' } as unknown as GeolocationPositionError),
+      },
     });
     await open('/');
     const select = element().querySelector('#filter-orden') as HTMLSelectElement;
@@ -366,8 +371,10 @@ describe('AcademyListPage', () => {
   it('oculta el aviso al elegir otro orden tras denegar la ubicación', async () => {
     Object.defineProperty(navigator, 'geolocation', {
       configurable: true,
-      value: { getCurrentPosition: (_ok: PositionCallback, fail?: PositionErrorCallback) =>
-        fail?.({ code: 1, message: 'denied' } as unknown as GeolocationPositionError) },
+      value: {
+        getCurrentPosition: (_ok: PositionCallback, fail?: PositionErrorCallback) =>
+          fail?.({ code: 1, message: 'denied' } as unknown as GeolocationPositionError),
+      },
     });
     await open('/');
     const select = element().querySelector('#filter-orden') as HTMLSelectElement;
@@ -405,7 +412,7 @@ describe('AcademyListPage', () => {
     const jsonLd = JSON.parse(
       document.querySelector('script[type="application/ld+json"]')!.textContent!,
     ) as Array<Record<string, unknown>>;
-    const website = jsonLd.find(item => item['@type'] === 'WebSite')!;
+    const website = jsonLd.find((item) => item['@type'] === 'WebSite')!;
 
     expect(website['url']).toBe('https://bailoteca.test/');
     expect(website['potentialAction']).toEqual({
@@ -429,7 +436,7 @@ describe('AcademyListPage', () => {
     const jsonLd = JSON.parse(
       document.querySelector('script[type="application/ld+json"]')!.textContent!,
     ) as Array<Record<string, unknown>>;
-    const organization = jsonLd.find(item => item['@type'] === 'Organization');
+    const organization = jsonLd.find((item) => item['@type'] === 'Organization');
 
     expect(organization).toEqual({
       '@context': 'https://schema.org',

@@ -42,20 +42,36 @@ describe('academy display helpers', () => {
   });
 
   it('quita el piso/oficina de la dirección en el enlace del mapa', () => {
-    const url = mapUrl({ ...makeLocation(), address: 'San Antonio 580, Piso 11, Santiago Centro', comuna: 'Santiago', lat: -33.43, lng: -70.65 });
+    const url = mapUrl({
+      ...makeLocation(),
+      address: 'San Antonio 580, Piso 11, Santiago Centro',
+      comuna: 'Santiago',
+      lat: -33.43,
+      lng: -70.65,
+    });
     expect(url).toContain('San+Antonio+580');
     expect(url).not.toContain('Piso');
     expect(url).not.toContain('-33.43');
   });
 
   it('quita oficina y piso con variantes de mayúsculas/puntos', () => {
-    const url = mapUrl({ ...makeLocation(), address: "Santo Domingo 1277, OFICINA 203", comuna: 'Santiago' });
+    const url = mapUrl({
+      ...makeLocation(),
+      address: 'Santo Domingo 1277, OFICINA 203',
+      comuna: 'Santiago',
+    });
     expect(url).toContain('Santo+Domingo+1277');
     expect(url).not.toContain('OFICINA');
   });
 
   it('si la dirección queda vacía tras quitar el piso, usa coordenadas', () => {
-    const url = mapUrl({ ...makeLocation(), address: 'Piso 11', comuna: null, lat: -33.43, lng: -70.65 });
+    const url = mapUrl({
+      ...makeLocation(),
+      address: 'Piso 11',
+      comuna: null,
+      lat: -33.43,
+      lng: -70.65,
+    });
     expect(url).toContain('query=-33.43,-70.65');
   });
 
@@ -110,10 +126,7 @@ describe('academy display helpers', () => {
       { kind: 'instagram', url: 'https://instagram.com/danson' },
     ]);
 
-    expect(profiles).toEqual([
-      'https://instagram.com/danson',
-      'https://facebook.com/danson',
-    ]);
+    expect(profiles).toEqual(['https://instagram.com/danson', 'https://facebook.com/danson']);
   });
 
   it('convierte horarios legibles en OpeningHoursSpecification', () => {
@@ -195,7 +208,9 @@ describe('academy display helpers', () => {
   });
 
   it('arma un BreadcrumbList con la portada y la academia', () => {
-    expect(breadcrumbList('Dansón Academy', '/academias/danson-academy', 'https://bailoteca.test')).toEqual({
+    expect(
+      breadcrumbList('Dansón Academy', '/academias/danson-academy', 'https://bailoteca.test'),
+    ).toEqual({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [

@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import json
-from difflib import SequenceMatcher
 import unicodedata
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from difflib import SequenceMatcher
 from typing import Any
+
 SERPAPI_URL = "https://serpapi.com/search.json"
 GOOGLE_PLACES_URL = "https://places.googleapis.com/v1/places:searchText"
 
@@ -47,7 +47,7 @@ class PlaceInfo:
     place_type: str | None = None
     gps_coordinates: dict | None = None
     raw: dict | None = None
-    fetched_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    fetched_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
 def clean_name(name: str | None) -> str:
@@ -136,15 +136,12 @@ def _in_chile(item: dict) -> bool:
         return False
     phone = (item.get("phone") or "").lower()
     # Prefijos telefónicos extranjeros comunes.
-    if phone.startswith("+") and not phone.startswith("+56"):
-        return False
-    return True
+    return not (phone.startswith("+") and not phone.startswith("+56"))
 
 
 GENERIC_TOKENS = {
     "academia", "academias", "baile", "bailes", "clases", "clase",
     "danza", "danzas", "estudio", "estudios", "chile", "santiago",
-    "danza", "danzas",
 }
 
 

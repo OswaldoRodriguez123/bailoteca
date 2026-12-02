@@ -98,7 +98,7 @@ class OverpassSource:
             http = self.http
         query = build_query(self.bbox)
         for endpoint in OVERPASS_ENDPOINTS:
-            for attempt in range(MAX_ATTEMPTS):
+            for _attempt in range(MAX_ATTEMPTS):
                 try:
                     response = http.post(
                         endpoint,

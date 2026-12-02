@@ -105,7 +105,7 @@ def _row_to_dict(row) -> dict:
     if isinstance(row, dict):
         return dict(row)
     keys = ("id", "slug", "name")
-    return dict(zip(keys, row))
+    return dict(zip(keys, row, strict=False))
 
 
 def _description(candidate) -> str:

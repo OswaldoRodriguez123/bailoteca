@@ -17,9 +17,11 @@ describe('Pagination', () => {
   });
 
   function link(label: string): HTMLAnchorElement | null {
-    return Array.from(
-      fixture.nativeElement.querySelectorAll('a') as NodeListOf<HTMLAnchorElement>,
-    ).find(candidate => candidate.textContent?.includes(label)) ?? null;
+    return (
+      Array.from(fixture.nativeElement.querySelectorAll('a') as NodeListOf<HTMLAnchorElement>).find(
+        (candidate) => candidate.textContent?.includes(label),
+      ) ?? null
+    );
   }
 
   it('enlaza la página siguiente para que los buscadores la sigan', async () => {

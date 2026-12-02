@@ -31,14 +31,14 @@ export const serverRoutes: ServerRoute[] = [
           }),
         );
         total = response.total;
-        slugs.push(...response.items.map(item => item.slug));
+        slugs.push(...response.items.map((item) => item.slug));
         if (response.items.length === 0) {
           break;
         }
         page += 1;
       }
 
-      return slugs.map(slug => ({ slug }));
+      return slugs.map((slug) => ({ slug }));
     },
   },
   {

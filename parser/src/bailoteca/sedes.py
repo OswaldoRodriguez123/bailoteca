@@ -26,12 +26,13 @@ import json
 import re
 from typing import Protocol
 
-from bailoteca.llm import DEFAULT_MODELS, RETRYABLE_STATUS
 from bailoteca_shared.regions import (
     comunas_in_region,
     normalize_comuna,
     region_slug_for_comuna,
 )
+
+from bailoteca.llm import DEFAULT_MODELS, RETRYABLE_STATUS
 
 RM_COMUNAS = comunas_in_region("metropolitana")
 _RM_LOOKUP = {normalize_comuna(c): c for c in RM_COMUNAS}
@@ -253,14 +254,13 @@ def _has_street_number(text: str) -> bool:
 
     for match in _STREET_NUMBER_RE.finditer(text):
         number = int(match.group(0).strip())
-        if 1900 <= number <= 2099:
-            if not _STREET_KEYWORD_RE.search(text[: match.start()]):
-                continue
+        if 1900 <= number <= 2099 and not _STREET_KEYWORD_RE.search(text[: match.start()]):
+            continue
         return True
     return False
 
 
-def _address_from_text(sentence: str | None, comuna: str) -> str | None:
+def _address_from_text(sentence: str | None, comuna: str) -> str | None:  # noqa: ARG001
     """Limpia la oración candidata a dirección.
 
     None/vacío → None. Quita prefijos de marketing ("Sede:", "Academia en",
@@ -446,7 +446,7 @@ def _row_to_dict(row) -> dict:
         return dict(row)
     # La conexión real usa dict_row; el fake de los tests puede entregar tuplas.
     keys = ("id", "slug", "name", "description", "source_urls", "google", "links")
-    return dict(zip(keys, row))
+    return dict(zip(keys, row, strict=False))
 
 
 def _assign(academy: dict, llm, brave_factory) -> tuple[dict | None, str]:

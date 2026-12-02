@@ -85,9 +85,7 @@ def is_noise(candidate: Candidate) -> bool:
     path = _path(url)
     if any(marker in path for marker in CONTENT_PATHS):
         return True
-    if host == "instagram.com" and path.startswith(INSTAGRAM_CONTENT_PREFIXES):
-        return True
-    return False
+    return bool(host == "instagram.com" and path.startswith(INSTAGRAM_CONTENT_PREFIXES))
 
 
 def filter_noise(candidates: list[Candidate]) -> tuple[list[Candidate], int]:

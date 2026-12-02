@@ -23,8 +23,9 @@ describe('App', () => {
   it('atribuye la geocodificación a OpenStreetMap', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    expect((fixture.nativeElement as HTMLElement).querySelector('footer')?.textContent)
-      .toContain('OpenStreetMap contributors');
+    expect((fixture.nativeElement as HTMLElement).querySelector('footer')?.textContent).toContain(
+      'OpenStreetMap contributors',
+    );
   });
 
   it('enlaza la página Acerca de desde el pie', async () => {
@@ -32,8 +33,6 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('footer a[href="/acerca"]')?.textContent).toContain(
-      'Acerca de',
-    );
+    expect(compiled.querySelector('footer a[href="/acerca"]')?.textContent).toContain('Acerca de');
   });
 });

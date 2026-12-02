@@ -20,7 +20,7 @@ describe('serverRoutes', () => {
   });
 
   it('prerenderiza el detalle con un slug por academia', () => {
-    const detail = serverRoutes.find(route => route.path === 'academias/:slug');
+    const detail = serverRoutes.find((route) => route.path === 'academias/:slug');
 
     expect(detail?.renderMode).toBe(RenderMode.Prerender);
     expect(detail && 'getPrerenderParams' in detail).toBe(true);
@@ -46,7 +46,7 @@ describe('getPrerenderParams', () => {
       ],
     });
     http = TestBed.inject(HttpTestingController);
-    const detail = serverRoutes.find(route => route.path === 'academias/:slug');
+    const detail = serverRoutes.find((route) => route.path === 'academias/:slug');
     params = (detail as { getPrerenderParams: typeof params }).getPrerenderParams;
   });
 
@@ -56,7 +56,7 @@ describe('getPrerenderParams', () => {
     const promise = TestBed.runInInjectionContext(() => params());
 
     http
-      .expectOne(request => request.url === 'https://api.test/academies')
+      .expectOne((request) => request.url === 'https://api.test/academies')
       .flush({ items: [{ slug: 'a' }, { slug: 'b' }], total: 2, page: 1, page_size: 100 });
 
     await expect(promise).resolves.toEqual([{ slug: 'a' }, { slug: 'b' }]);
@@ -65,19 +65,23 @@ describe('getPrerenderParams', () => {
   it('pagina cuando hay más de 100 academias', async () => {
     const promise = TestBed.runInInjectionContext(() => params());
 
-    http.expectOne(request => request.params.get('page') === '1').flush({
-      items: Array.from({ length: 100 }, (_, index) => ({ slug: `a${index}` })),
-      total: 150,
-      page: 1,
-      page_size: 100,
-    });
-    await new Promise(resolve => setTimeout(resolve, 0));
-    http.expectOne(request => request.params.get('page') === '2').flush({
-      items: Array.from({ length: 50 }, (_, index) => ({ slug: `b${index}` })),
-      total: 150,
-      page: 2,
-      page_size: 100,
-    });
+    http
+      .expectOne((request) => request.params.get('page') === '1')
+      .flush({
+        items: Array.from({ length: 100 }, (_, index) => ({ slug: `a${index}` })),
+        total: 150,
+        page: 1,
+        page_size: 100,
+      });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    http
+      .expectOne((request) => request.params.get('page') === '2')
+      .flush({
+        items: Array.from({ length: 50 }, (_, index) => ({ slug: `b${index}` })),
+        total: 150,
+        page: 2,
+        page_size: 100,
+      });
 
     await expect(promise).resolves.toHaveLength(150);
   });

@@ -61,7 +61,7 @@ export class AcademyDetailPage {
     const academy = this.academy();
     const hasGooglePhone = Boolean(academy?.google?.phone);
 
-    return (academy?.links ?? []).filter(link => {
+    return (academy?.links ?? []).filter((link) => {
       const kind = link.kind.toLowerCase();
       if (!this.contactKinds.has(kind)) {
         return false;
@@ -74,7 +74,7 @@ export class AcademyDetailPage {
     const academy = this.academy();
     const hasGoogleWebsite = Boolean(academy?.google?.website);
 
-    return (academy?.links ?? []).filter(link => {
+    return (academy?.links ?? []).filter((link) => {
       const kind = link.kind.toLowerCase();
       if (this.contactKinds.has(kind)) {
         return false;
@@ -94,24 +94,24 @@ export class AcademyDetailPage {
       .split(/\s+/)
       .filter(Boolean)
       .slice(0, 2)
-      .map(word => word[0]?.toUpperCase() ?? '')
+      .map((word) => word[0]?.toUpperCase() ?? '')
       .join(''),
   );
 
   constructor() {
     this.related$
       .pipe(
-        switchMap(academy => this.relatedFor(academy)),
+        switchMap((academy) => this.relatedFor(academy)),
         takeUntilDestroyed(),
       )
-      .subscribe(others => this.related.set(others));
+      .subscribe((others) => this.related.set(others));
 
-    const slug$ = this.route.paramMap.pipe(map(params => params.get('slug') ?? ''));
+    const slug$ = this.route.paramMap.pipe(map((params) => params.get('slug') ?? ''));
     const retrySlug$ = this.retry$.pipe(map(() => this.currentSlug));
 
     merge(slug$, retrySlug$)
       .pipe(
-        tap(slug => {
+        tap((slug) => {
           this.currentSlug = slug;
           this.captureBackQuery();
           this.loading.set(true);
@@ -120,7 +120,7 @@ export class AcademyDetailPage {
           this.academy.set(null);
           this.related.set([]);
         }),
-        switchMap(slug =>
+        switchMap((slug) =>
           this.api.getAcademy(slug).pipe(
             map((academy): LoadResult => ({ academy, error: null })),
             catchError((error): Observable<LoadResult> => of({ academy: null, error })),
@@ -186,7 +186,7 @@ export class AcademyDetailPage {
     };
 
     if (academy.locations.length > 0) {
-      jsonLd['address'] = academy.locations.map(location => ({
+      jsonLd['address'] = academy.locations.map((location) => ({
         '@type': 'PostalAddress',
         streetAddress: location.address ?? undefined,
         addressLocality: location.comuna ?? undefined,
@@ -246,7 +246,7 @@ export class AcademyDetailPage {
   }
 
   private relatedFor(academy: Academy): Observable<Academy[]> {
-    const comuna = academy.locations.find(location => location.comuna?.trim())?.comuna?.trim();
+    const comuna = academy.locations.find((location) => location.comuna?.trim())?.comuna?.trim();
     const style = academy.styles[0]?.slug;
 
     if (!comuna && !style) {
@@ -255,26 +255,26 @@ export class AcademyDetailPage {
 
     const byComuna = comuna
       ? this.api.listAcademies({ comuna, pageSize: 5 }).pipe(
-          map(page => this.others(page.items, academy)),
+          map((page) => this.others(page.items, academy)),
           catchError(() => of([])),
         )
       : of([]);
 
     return byComuna.pipe(
-      switchMap(others =>
+      switchMap((others) =>
         others.length > 0 || !style
           ? of(others)
           : this.api.listAcademies({ style, pageSize: 5 }).pipe(
-              map(page => this.others(page.items, academy)),
+              map((page) => this.others(page.items, academy)),
               catchError(() => of([])),
             ),
       ),
-      map(others => others.slice(0, 4)),
+      map((others) => others.slice(0, 4)),
     );
   }
 
   private others(items: Academy[], academy: Academy): Academy[] {
-    return items.filter(item => item.slug !== academy.slug);
+    return items.filter((item) => item.slug !== academy.slug);
   }
 
   private captureBackQuery(): void {
