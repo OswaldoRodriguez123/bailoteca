@@ -17,25 +17,26 @@ reviews:
     drafts: false
     # Pause after N reviewed commits on the same PR. Default: 5
     auto_pause_after_reviewed_commits: 5
-    # Paths to ignore entirely
-    ignore_paths:
-      - "web/node_modules/**"
-      - "web/dist/**"
-      - "web/.angular/**"
-      - "parser/data/cache/**"
-      - "parser/reports/**"
-      - "**/*.lock"
-      - "**/*.pyc"
-      - "__pycache__/**"
-      - ".pytest_cache/**"
-      - ".venv/**"
-      - "*.svg"
-      - "*.png"
-      - "*.jpg"
-      - "*.jpeg"
-      - "*.gif"
-      - "*.webp"
-      - "*.ico"
+
+  # Paths to ignore entirely
+  path_filters:
+    - "!web/node_modules/**"
+    - "!web/dist/**"
+    - "!web/.angular/**"
+    - "!parser/data/cache/**"
+    - "!parser/reports/**"
+    - "!**/*.lock"
+    - "!**/*.pyc"
+    - "!**/__pycache__/**"
+    - "!**/.pytest_cache/**"
+    - "!**/.venv/**"
+    - "!**/*.svg"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.ico"
 
   # Settings for the review output
   behavior:

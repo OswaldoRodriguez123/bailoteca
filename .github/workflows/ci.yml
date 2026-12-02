@@ -53,7 +53,9 @@ jobs:
       - name: Lint (prettier)
         run: npx prettier --check .
       - name: Type check
-        run: npx tsc --noEmit
+        run: |
+          npx tsc --noEmit -p tsconfig.app.json
+          npx tsc --noEmit -p tsconfig.spec.json
       - name: Unit tests
         run: npm test -- --watch=false
       - name: Build
