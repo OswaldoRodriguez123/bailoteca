@@ -15,7 +15,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+  "mypy>=1.10",
+]
 
 [project.scripts]
 bailoteca = "bailoteca.cli:main"
@@ -25,3 +29,24 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+lint.select = ["E", "F", "I", "UP", "B", "C4", "SIM", "T20", "ARG", "PTH"]
+lint.ignore = ["S101", "T201", "B008", "E501"]
+lint.fixable = ["ALL"]
+lint.unfixable = ["T201", "B008"]
+exclude = [
+  "tests/fixtures/**", "data/**", "reports/**", ".venv/**",
+  "__pycache__/**", ".pytest_cache/**",
+]
+lint.isort.known-first-party = ["bailoteca"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+exclude = '(^|/)(tests|data|reports|\.venv|__pycache__|\.pytest_cache)/'

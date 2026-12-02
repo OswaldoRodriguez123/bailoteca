@@ -128,10 +128,10 @@ without dates. The same script writes `llms.txt`. Absolute URLs (sitemap,
 
 ## Variables
 
-| Variable       | Where                        | Use                                        |
-| -------------- | ---------------------------- | ------------------------------------------ |
-| `API_BASE_URL` | build environment / `.env`   | Base URL of the public API                  |
-| `SITE_URL`     | build environment (optional) | Absolute origin of the site                 |
+| Variable       | Where                        | Use                         |
+| -------------- | ---------------------------- | --------------------------- |
+| `API_BASE_URL` | build environment / `.env`   | Base URL of the public API  |
+| `SITE_URL`     | build environment (optional) | Absolute origin of the site |
 
 There are no secrets in the browser. `web/.env.example` documents
 `API_BASE_URL` and the optional `SITE_URL`.
@@ -151,22 +151,22 @@ production URLs; they are prose, not configuration.
 
 ## Endpoints consumed
 
-| Method | Endpoint             | Use                                    |
-| ------ | -------------------- | -------------------------------------- |
-| `GET`  | `/academies`         | List with `comuna`, `style`, `q`, `page`, `page_size` |
-| `GET`  | `/academies/{slug}`  | Academy detail                         |
-| `GET`  | `/styles`            | Style filter options                   |
-| `GET`  | `/comunas`           | Comuna filter options                  |
+| Method | Endpoint            | Use                                                   |
+| ------ | ------------------- | ----------------------------------------------------- |
+| `GET`  | `/academies`        | List with `comuna`, `style`, `q`, `page`, `page_size` |
+| `GET`  | `/academies/{slug}` | Academy detail                                        |
+| `GET`  | `/styles`           | Style filter options                                  |
+| `GET`  | `/comunas`          | Comuna filter options                                 |
 
 The client lives in `src/app/core/services/academies-api.ts` and only performs
 reads.
 
 ## Routes
 
-| Route              | Page                                       |
-| ------------------ | ------------------------------------------ |
-| `/`                | List with filters, search and pagination   |
-| `/academias/:slug` | Academy detail                             |
+| Route              | Page                                     |
+| ------------------ | ---------------------------------------- |
+| `/`                | List with filters, search and pagination |
+| `/academias/:slug` | Academy detail                           |
 
 Both are loaded with `loadComponent` (lazy). An unknown route redirects to `/`.
 `src/app/app.routes.server.ts` prerenders `/` and every `/academias/:slug`

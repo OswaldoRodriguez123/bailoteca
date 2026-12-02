@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 import unicodedata
 
-
 REGIONS: list[tuple[str, str]] = [  # north→south, metropolitana al final
     ("arica", "Arica y Parinacota"),
     ("tarapaca", "Tarapacá"),

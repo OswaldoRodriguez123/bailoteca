@@ -79,7 +79,7 @@ export class SeoService {
       .querySelectorAll(
         `meta${MANAGED_SELECTOR}, link${MANAGED_SELECTOR}, script${MANAGED_SELECTOR}`,
       )
-      .forEach(element => element.remove());
+      .forEach((element) => element.remove());
     this.title.setTitle(DEFAULT_TITLE);
   }
 

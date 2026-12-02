@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import json
+import socket
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -60,13 +61,6 @@ class Enriched:
     # payload (o conservar la ya publicada vía _build_payload), nunca el crudo.
     suppress_description: bool = False
 
-
-import functools
-import ipaddress
-import socket
-import time
-from dataclasses import dataclass, field
-from urllib.parse import urlsplit
 
 # Cache DNS resolution results to avoid repeated lookups and slowdowns
 _DNS_CACHE: dict[str, tuple[list[str], float]] = {}

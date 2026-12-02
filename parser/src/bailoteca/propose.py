@@ -26,7 +26,7 @@ class ProposalDraft:
     needs_review: bool = False
 
 
-def field_value_hash(field: str, value: object) -> str:
+def field_value_hash(field: str, value: object) -> str:  # noqa: ARG001
     serialized = json.dumps(
         value,
         sort_keys=True,
@@ -242,7 +242,7 @@ def build_proposal(
         candidate.name, candidate.url, candidate.handle, candidate.comuna
     )
     dedupe_key = hashlib.sha256(
-        f"{kind}|{destination}|{payload_hash(payload)}".encode("utf-8")
+        f"{kind}|{destination}|{payload_hash(payload)}".encode()
     ).hexdigest()
 
     confidences = [

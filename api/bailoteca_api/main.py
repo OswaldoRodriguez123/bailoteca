@@ -36,7 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(DatabaseUnavailable)
     async def database_unavailable_handler(
-        request: Request, exc: DatabaseUnavailable
+        _request: Request, _exc: DatabaseUnavailable
     ) -> JSONResponse:
         return JSONResponse(
             status_code=503,
@@ -45,7 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(psycopg.Error)
     async def psycopg_error_handler(
-        request: Request, exc: psycopg.Error
+        _request: Request, _exc: psycopg.Error
     ) -> JSONResponse:
         logger.exception("Error de base de datos")
         return JSONResponse(
@@ -55,7 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(Exception)
     async def unhandled_error_handler(
-        request: Request, exc: Exception
+        request: Request, exc: Exception  # noqa: ARG001
     ) -> JSONResponse:
         logger.exception("Error no controlado")
         return JSONResponse(

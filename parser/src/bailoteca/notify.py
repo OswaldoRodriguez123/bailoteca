@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import TYPE_CHECKING, Mapping
+from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from bailoteca.config import Config
@@ -39,7 +40,7 @@ def actions_url_from_env(env: Mapping[str, str]) -> str | None:
     return f"https://github.com/{repo}/actions/runs/{run_id}"
 
 
-def _proposal_name(draft: "ProposalDraft") -> str:
+def _proposal_name(draft: ProposalDraft) -> str:
     name = (draft.payload or {}).get("name")
     if name is None or str(name).strip() == "":
         return "(sin nombre)"
@@ -47,8 +48,8 @@ def _proposal_name(draft: "ProposalDraft") -> str:
 
 
 def build_review_email(
-    drafts: "list[ProposalDraft]",
-    summary: "RunSummary",
+    drafts: list[ProposalDraft],
+    summary: RunSummary,
     *,
     day: str,
     actions_url: str | None = None,
@@ -139,9 +140,9 @@ def build_review_email(
 
 
 def notify_review(
-    config: "Config",
-    drafts: "list[ProposalDraft]",
-    summary: "RunSummary",
+    config: Config,
+    drafts: list[ProposalDraft],
+    summary: RunSummary,
     *,
     dry_run: bool,
     actions_url: str | None = None,
@@ -156,9 +157,9 @@ def notify_review(
 
 
 def send_review_email(
-    drafts: "list[ProposalDraft]",
-    summary: "RunSummary",
-    config: "Config",
+    drafts: list[ProposalDraft],
+    summary: RunSummary,
+    config: Config,
     *,
     http=None,
     actions_url: str | None = None,
@@ -172,7 +173,7 @@ def send_review_email(
         return False
 
     if day is None:
-        day = datetime.now(timezone.utc).date().isoformat()
+        day = datetime.now(UTC).date().isoformat()
 
     close_http = False
     if http is None:

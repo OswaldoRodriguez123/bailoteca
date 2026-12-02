@@ -5,7 +5,6 @@ from __future__ import annotations
 import psycopg
 from psycopg.rows import dict_row
 
-
 SORTS = ("destacadas", "nombre", "nuevas", "cercanas")
 
 _RATING_OK = (

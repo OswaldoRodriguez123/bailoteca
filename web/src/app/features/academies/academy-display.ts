@@ -61,8 +61,7 @@ export function linkHref(link: AcademyLink): string {
   return link.url;
 }
 
-const FLOOR_SEGMENT_RE =
-  /,?\s*\b(?:piso|of|oficina|depto|departamento)\s*\.?\s*\d+\w*\b/gi;
+const FLOOR_SEGMENT_RE = /,?\s*\b(?:piso|of|oficina|depto|departamento)\s*\.?\s*\d+\w*\b/gi;
 
 export function stripFloorSegments(address: string): string {
   return address
@@ -129,7 +128,7 @@ export function socialProfiles(links: AcademyLink[]): string[] {
     if (!/^https?:\/\//i.test(url)) {
       continue;
     }
-    if (SHARE_PATTERNS.some(pattern => pattern.test(url))) {
+    if (SHARE_PATTERNS.some((pattern) => pattern.test(url))) {
       continue;
     }
     seen.add(url);
@@ -214,7 +213,11 @@ function parseHours(value: string): { opens: string; closes: string } | null {
   return { opens, closes };
 }
 
-function to24(hour: string, minute: string | undefined, meridiem: string | undefined): string | null {
+function to24(
+  hour: string,
+  minute: string | undefined,
+  meridiem: string | undefined,
+): string | null {
   let value = Number(hour);
   if (Number.isNaN(value) || value > 23) {
     return null;
@@ -250,7 +253,11 @@ export function normalizePhone(value: string | null): string | null {
   return `+56${digits}`;
 }
 
-export function breadcrumbList(name: string, path: string, siteUrl: string): Record<string, unknown> {
+export function breadcrumbList(
+  name: string,
+  path: string,
+  siteUrl: string,
+): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

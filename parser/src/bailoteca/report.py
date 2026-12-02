@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 
 def render_weekly_report(
-    summary: "RunSummary",
+    summary: RunSummary,
     dead_links: list[dict],
     stale: list[dict],
 ) -> str:
@@ -58,7 +58,7 @@ def stale_academies(
     days: int = 90,
     now: datetime | None = None,
 ) -> list[dict]:
-    reference = now or datetime.now(timezone.utc)
+    reference = now or datetime.now(UTC)
     limit = reference - timedelta(days=days)
     stale: list[dict] = []
     for academy in academies:
@@ -73,7 +73,7 @@ def stale_academies(
                 stale.append(academy)
                 continue
         if verified.tzinfo is None:
-            verified = verified.replace(tzinfo=timezone.utc)
+            verified = verified.replace(tzinfo=UTC)
         if verified < limit:
             stale.append(academy)
     return stale

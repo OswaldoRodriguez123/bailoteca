@@ -2,6 +2,21 @@ from __future__ import annotations
 
 import re
 
+from bailoteca_shared.db import (
+    SORTS,
+    get_academy_by_slug,
+)
+from bailoteca_shared.db import (
+    list_academies as query_academies,
+)
+from bailoteca_shared.db import (
+    list_comunas as query_comunas,
+)
+from bailoteca_shared.db import (
+    list_styles as query_styles,
+)
+from bailoteca_shared.regions import REGION_SLUGS, REGIONS
+from bailoteca_shared.schema import Academy
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from bailoteca_api.db import get_conn
@@ -12,15 +27,6 @@ from bailoteca_api.schemas import (
     RegionOption,
     StyleList,
 )
-from bailoteca_shared.db import (
-    SORTS,
-    get_academy_by_slug,
-    list_academies as query_academies,
-    list_comunas as query_comunas,
-    list_styles as query_styles,
-)
-from bailoteca_shared.regions import REGIONS, REGION_SLUGS
-from bailoteca_shared.schema import Academy
 
 router = APIRouter(tags=["academies"])
 

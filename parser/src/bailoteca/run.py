@@ -6,7 +6,7 @@ import json
 import os
 import time
 from dataclasses import asdict, dataclass, replace
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -161,7 +161,7 @@ def _write_reports(
     dead: list[dict],
     stale: list[dict] | None = None,
 ) -> None:
-    day = datetime.now(timezone.utc).date().isoformat()
+    day = datetime.now(UTC).date().isoformat()
     out = Path(config.reports_dir) / day
     out.mkdir(parents=True, exist_ok=True)
 
@@ -397,7 +397,7 @@ def run(
         summary,
         dry_run=dry_run,
         actions_url=actions_url_from_env(os.environ),
-        day=datetime.now(timezone.utc).date().isoformat(),
+        day=datetime.now(UTC).date().isoformat(),
     )
     return summary
 

@@ -5,15 +5,15 @@ from __future__ import annotations
 import hashlib
 
 import psycopg
-from psycopg.types.json import Jsonb
-
-from bailoteca.models import Candidate
-from bailoteca.normalize import candidate_key, payload_hash
 from bailoteca_shared.db import (  # noqa: F401
     academy_id_by_slug,
     connect,
     list_published,
 )
+from psycopg.types.json import Jsonb
+
+from bailoteca.models import Candidate
+from bailoteca.normalize import candidate_key, payload_hash
 
 
 def upsert_candidate(conn: psycopg.Connection, cand: Candidate) -> str:

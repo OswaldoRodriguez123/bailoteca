@@ -17,7 +17,7 @@ if (!existsSync(routesFile)) {
 
 const parsed = JSON.parse(readFileSync(routesFile, 'utf8'));
 const routes = Object.keys(parsed.routes ?? parsed).filter(
-  route => route === '/' || route === '/acerca' || route.startsWith('/academias/'),
+  (route) => route === '/' || route === '/acerca' || route.startsWith('/academias/'),
 );
 
 const lastmod = await loadLastmod();
@@ -25,7 +25,7 @@ const homeLastmod = [...lastmod.values()].sort().at(-1);
 const aboutLastmod = readAboutLastmod();
 
 const urls = routes
-  .map(route => {
+  .map((route) => {
     const loc = new URL(route, SITE_URL).toString();
     const date =
       route === '/' ? homeLastmod : route === '/acerca' ? aboutLastmod : lastmod.get(route);
@@ -175,9 +175,7 @@ async function loadLastmod() {
     let seen = 0;
 
     while (seen < total) {
-      const response = await fetch(
-        `${API_BASE_URL}/academies?page=${page}&page_size=100`,
-      );
+      const response = await fetch(`${API_BASE_URL}/academies?page=${page}&page_size=100`);
       if (!response.ok) {
         break;
       }

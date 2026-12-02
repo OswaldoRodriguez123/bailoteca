@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  # All Python tests: parser + shared + api
+  python-tests:
+    name: Python tests (parser + shared + api)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install parser, shared, api (dev)
+        run: |
+          pip install -e shared -e "parser[dev]" -e "api[dev]"
+      - name: Lint (ruff)
+        run: |
+          ruff check parser/src shared/src api
+      - name: Run tests
+        run: |
+          python -m pytest parser/tests shared/tests api/tests -q
+
+  # Web tests: lint + unit + e2e
+  web-tests:
+    name: Web tests (lint + unit + e2e)
+    runs-on: ubuntu-latest
+    env:
+      API_BASE_URL: http://localhost:4010
+      FIXTURE_API_PORT: "4010"
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Start fixture API
+        run: |
+          node scripts/fixture-api.mjs &
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:4010/styles > /dev/null; then
+              echo "fixture API ready"
+              ready=1
+              break
+            fi
+            sleep 0.5
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "fixture API did not become ready" >&2
+            exit 1
+          fi
+      - name: Lint (prettier)
+        run: npx prettier --check .
+      - name: Type check
+        run: |
+          npx tsc --noEmit -p tsconfig.app.json
+          npx tsc --noEmit -p tsconfig.spec.json
+      - name: Unit tests
+        run: npm test -- --watch=false
+      - name: Build
+        run: npm run build
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+      - name: E2E tests
+        run: npm run test:e2e
+
+  # Summary check that both pass (optional gate for branch protection)
+  check:
+    name: All checks passed
+    runs-on: ubuntu-latest
+    needs: [python-tests, web-tests]
+    if: always()
+    steps:
+      - name: Fail if any job failed
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "One or more required checks failed"
+          exit 1
+      - name: All good
+        run: echo "All CI checks passed"

@@ -1,0 +1,71 @@
+# CodeRabbit configuration for Bailoteca
+# See https://docs.coderabbit.ai/configuration
+
+reviews:
+  # Profile: how assertive the review is
+  # - loose: only critical bugs
+  # - assertive: also major issues, refactors, nitpicks (default)
+  profile: assertive
+
+  # Auto-review behavior
+  auto_review:
+    # Base branches to review (regex). Default: ["main", "master"]
+    base_branches:
+      - "main"
+      - "master"
+    # Review draft PRs? Default: false
+    drafts: false
+    # Pause after N reviewed commits on the same PR. Default: 5
+    auto_pause_after_reviewed_commits: 5
+
+  # Paths to ignore entirely
+  path_filters:
+    - "!web/node_modules/**"
+    - "!web/dist/**"
+    - "!web/.angular/**"
+    - "!parser/data/cache/**"
+    - "!parser/reports/**"
+    - "!**/*.lock"
+    - "!**/*.pyc"
+    - "!**/__pycache__/**"
+    - "!**/.pytest_cache/**"
+    - "!**/.venv/**"
+    - "!**/*.svg"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.ico"
+
+  # Settings for the review output
+  behavior:
+    # Show review progress as a check run (GitHub). Default: true
+    review_progress: true
+    # Fail the commit status when the review errors. Default: false
+    fail_commit_status: false
+    # Include the walkthrough in the PR. Default: true
+    review_details: true
+
+  # Language-specific settings
+  language:
+    python:
+      # Path to ruff config if you have one
+      # linter_config: "pyproject.toml"
+      pass
+    typescript:
+      # Path to eslint config if you have one
+      # linter_config: "eslint.config.js"
+      pass
+
+# Knowledge base for cross-repo context (optional)
+# knowledge_base:
+#   linked_repositories: []
+#   files: []
+
+# Chat settings
+chat:
+  # Auto-reply to @coderabbitai mentions. Default: true
+  auto_reply: true
+  # Max chat messages per PR. Default: 20
+  max_messages: 20

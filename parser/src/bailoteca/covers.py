@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-import httpx
 from typing import Any
-from urllib.parse import urlparse, urljoin
+from urllib.parse import urljoin, urlparse
+
+import httpx
 
 from bailoteca.db import connect, list_published
 from bailoteca.enrich import MAX_BYTES, safe_url
@@ -213,7 +214,6 @@ def backfill_covers(
 ) -> dict:
     summary = {"hosted": [], "skipped": [], "missing": [], "failed": []}
     conn = connect(config.database_url)
-    owns_storage = storage is None
     try:
         if not dry_run and storage is None:
             if not config.supabase_url or not config.supabase_service_role_key:

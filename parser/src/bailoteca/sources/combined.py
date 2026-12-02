@@ -8,7 +8,8 @@ descubrimiento (`run`) y la Pasada B de sedes usen la misma configuración.
 
 from __future__ import annotations
 
-from typing import Iterable, Protocol
+from collections.abc import Iterable
+from typing import Protocol
 
 from bailoteca.config import Config
 from bailoteca.models import Candidate

@@ -30,7 +30,7 @@ def _rows_to_dicts(raw_rows) -> list[dict]:
 
 def _print_table(rows: list[dict], plan: list[tuple[str, str | None]]) -> None:
     print(f"{'id':<36}  {'comuna':<28}  region")
-    for row, (location_id, region) in zip(rows, plan):
+    for row, (location_id, region) in zip(rows, plan, strict=False):
         comuna = row.get("comuna") or "-"
         print(f"{location_id!s:<36}  {comuna:<28}  {region or '-'}")
 
@@ -40,7 +40,7 @@ def _print_summary(rows: list[dict], plan: list[tuple[str, str | None]]) -> None
     missing = sorted(
         {
             row.get("comuna") or "(sin comuna)"
-            for row, (_, region) in zip(rows, plan)
+            for row, (_, region) in zip(rows, plan, strict=False)
             if region is None
         }
     )
